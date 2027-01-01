@@ -85,6 +85,10 @@ const loginUser = asyncHandler(async (req, res) => {
 //@access Private
 const getUserProfile = asyncHandler(async (req, res) => {
   // Profile retrieval logic here
+  res.status(200).json({
+    message: "Profile accessed successfully",
+    user: req.user
+  });
 });
 
 module.exports = { registerUser, loginUser, getUserProfile };

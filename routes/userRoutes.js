@@ -1,5 +1,6 @@
 const express = require('express');
 const { registerUser, loginUser, getUserProfile } = require('../controllers/userController');
+const validateToken = require('../middleware/validateTokenHandler');
 
 const router = express.Router();
 
@@ -16,6 +17,6 @@ router.post('/login', loginUser);
 // @desc    Get user profile
 // @route   GET /api/users/profile
 // @access  Private
-router.get('/profile', getUserProfile);
+router.get('/profile', validateToken, getUserProfile);
 
 module.exports = router;
